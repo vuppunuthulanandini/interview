@@ -1,0 +1,20 @@
+SELECT
+    o.id,
+    o.name,
+    COALESCE(SUM(
+        CASE
+            WHEN i.status = 'open'
+            THEN i.amount - COALESCE((
+                SELECT SUM(p.amount)
+                FROM payments p
+                WHERE p.invoice_id = i.id
+            ), 0)
+            ELSE 0
+        END
+    ), 0) AS open_balance
+FROM organizations o
+LEFT JOIN invoices i
+    ON i.org_id = o.id
+WHERE o.active = 1
+GROUP BY o.id, o.name
+ORDER BY o.id;

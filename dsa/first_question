@@ -1,0 +1,6 @@
+def climbing(n):
+    if n==0 or n==1:
+        return n
+    return climbing(n-1)+climbing(n-2)
+n=int(input())
+print(climbing(n))
